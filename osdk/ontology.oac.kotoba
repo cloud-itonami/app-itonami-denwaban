@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-denwaban
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.denwabanvoicereception.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-denwaban")
+  (:iri-base "https://itonami.cloud/ns/denwaban-voice-reception#")
+
+  (class :denwaban-voice-reception/IncomingCall
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/callId)
+    (:required [:denwaban-voice-reception/callId :denwaban-voice-reception/callerNumber :denwaban-voice-reception/channelType :denwaban-voice-reception/receivedAt :denwaban-voice-reception/admitted :denwaban-voice-reception/providerId])
+    (:invariant "A call must never be admitted when the primary TelephonyProvider reports latencyMs exceeding the configured threshold or isPrimary is false.")
+    (:meaning "Governs fail-closed admission decisions for incoming calls based on provider health and capacity thresholds."))
+
+  (class :denwaban-voice-reception/DialogueSession
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/sessionId)
+    (:required [:denwaban-voice-reception/sessionId :denwaban-voice-reception/callId :denwaban-voice-reception/sttProvider :denwaban-voice-reception/ttsProvider :denwaban-voice-reception/startedAt :denwaban-voice-reception/isActive])
+    (:invariant "BookingRequest.delegatedAt must be non-null before any booking state is considered authoritative, and memberSignature must be true before co")
+    (:meaning "Enforces the architectural boundary that denwaban never holds booking state directly; all reservation logic is delegated to yotei."))
+
+  (class :denwaban-voice-reception/BookingRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/requestId)
+    (:required [:denwaban-voice-reception/requestId :denwaban-voice-reception/sessionId :denwaban-voice-reception/requestedDate :denwaban-voice-reception/requestedTime :denwaban-voice-reception/memberSignature :denwaban-voice-reception/delegatedAt])
+    (:invariant "DialogueSession.isActive must be false if the associated ConsentRecord has recordingGranted equal to false.")
+    (:meaning "Ensures that no voice data is processed or stored without explicit consent capture on the consent surface (loopback :1343)."))
+
+  (class :denwaban-voice-reception/TelephonyProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/providerId)
+    (:required [:denwaban-voice-reception/providerId :denwaban-voice-reception/providerName :denwaban-voice-reception/isPrimary :denwaban-voice-reception/latencyMs :denwaban-voice-reception/lastHealthCheck])
+    (:invariant "TelephonyProvider.providerName must not be used as a routing key for IP access path selection; access path and PSTN provider are orthogonal")
+    (:meaning "Guarantees that telephony provider selection is decoupled from IP access path (Starlink/eSIM) and PSTN provider identity."))
+
+  (class :denwaban-voice-reception/ConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/consentId)
+    (:required [:denwaban-voice-reception/consentId :denwaban-voice-reception/sessionId :denwaban-voice-reception/recordingGranted :denwaban-voice-reception/aiProcessingGranted :denwaban-voice-reception/grantedAt])
+    (:invariant "SocialPost.publishedAt must be null until isApproved is true.")
+    (:meaning "Prevents unauthorized social posts from being published without passing the approval review gate."))
+
+  (class :denwaban-voice-reception/SocialPost
+    (:extends [:kotoba/Resource])
+    (:implements [:denwaban-voice-reception/DomainGovernedArtifact])
+    (:primary-key :denwaban-voice-reception/postId)
+    (:required [:denwaban-voice-reception/postId :denwaban-voice-reception/platform :denwaban-voice-reception/content :denwaban-voice-reception/publishedAt :denwaban-voice-reception/isApproved :denwaban-voice-reception/sessionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A social media post generated or managed by the denwaban actor via kotoba-lang/social-publication."))
+
+  (relation :denwaban-voice-reception/callHasSession
+    (:from :denwaban-voice-reception/IncomingCall)
+    (:to :denwaban-voice-reception/DialogueSession)
+    (:foreign-key :denwaban-voice-reception/callId))
+
+  (relation :denwaban-voice-reception/sessionProducedRequest
+    (:from :denwaban-voice-reception/DialogueSession)
+    (:to :denwaban-voice-reception/BookingRequest)
+    (:foreign-key :denwaban-voice-reception/sessionId))
+
+  (relation :denwaban-voice-reception/sessionHasConsent
+    (:from :denwaban-voice-reception/DialogueSession)
+    (:to :denwaban-voice-reception/ConsentRecord)
+    (:foreign-key :denwaban-voice-reception/sessionId))
+
+  (relation :denwaban-voice-reception/providerHandlesCall
+    (:from :denwaban-voice-reception/TelephonyProvider)
+    (:to :denwaban-voice-reception/IncomingCall)
+    (:foreign-key :denwaban-voice-reception/providerId))
+
+  (relation :denwaban-voice-reception/sessionGeneratedPost
+    (:from :denwaban-voice-reception/DialogueSession)
+    (:to :denwaban-voice-reception/SocialPost)
+    (:foreign-key :denwaban-voice-reception/sessionId))
+
+  (action :denwaban-voice-reception/admit-incoming-call
+    (:target :denwaban-voice-reception/IncomingCall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity."))
+
+  (action :denwaban-voice-reception/start-dialogue-session
+    (:target :denwaban-voice-reception/DialogueSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initialize a new dialogue session for an admitted call, binding STT and TTS providers."))
+
+  (action :denwaban-voice-reception/delegate-booking-request
+    (:target :denwaban-voice-reception/BookingRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Forward a booking request to the yotei system for no-double-book validation and member signature confirmation."))
+
+  (action :denwaban-voice-reception/record-consent-grant
+    (:target :denwaban-voice-reception/ConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Capture and persist the caller's consent decisions for recording and AI processing."))
+
+  (action :denwaban-voice-reception/publish-social-post
+    (:target :denwaban-voice-reception/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish an approved social post via kotoba-lang/social-publication."))
+
+)
