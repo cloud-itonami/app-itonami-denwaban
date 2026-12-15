@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-denwaban-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiDenwaban",
+  "ontologySha256": "5d76e1cbf9ef457f7ee51465c5f1c932310d44fecf93954104b76baabb6ca647",
+  "ontologyMetadataSha256": "267669814825e100259a41afd0456dd1153265a2ffc7c950051025be5f32516e",
+  "sdkTreeSha256": "56fd65f9bf7ec8d48855971d05f2edb4d5f0ec411b2683d2eeb8540bfa775611",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3c913f547ca01df766c19f0a0610ee6f0d91a0e6b0838e615796eed687a75cef"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ae82fd0b7ddc46bdfe9c6bdf2210824ccaf1ae4274d07a13f62976cdc7f4813d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d99766cb515ccd0ad23bb1d57a3d5ce846e237a09874dfbc0c3edab74c102f32"
+    },
+    {
+      "path": "sdk/ontology/actions/admitIncomingCall.ts",
+      "sha256": "58e1ad712c00ef2c1c4705bc4bc538bea304cb0606a7575a2d16f3839b24e094"
+    },
+    {
+      "path": "sdk/ontology/actions/delegateBookingRequest.ts",
+      "sha256": "42110989a17a49c786bc07dda466feecd2d225c70d774f77aac247bc384afb6a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "0f94abf36572872aa13d9098c715a79cce79240fc21c19531913710e2863296b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordConsentGrant.ts",
+      "sha256": "4405b033a77408c6f490975d0d86d1e7daee25c8ee77a423715557f817270238"
+    },
+    {
+      "path": "sdk/ontology/actions/startDialogueSession.ts",
+      "sha256": "2dd6dc0e7506e1df45d1714a6f19bbfd28cafc7d18db5cbee37259e5cc80fb0f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "01f952352891831a7d877ee3f9dd4a89ee7a6185e9bbdf8e89face88d3723417"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "97ecea1eb1035f75f20d6d0d37e9b6c1fbf3cc9363d59c239a57a6ffafaad2e8"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingRequest.ts",
+      "sha256": "6a1ec011ea3b690f04d601629418fdeb0ea62231478f166dcad0021a42f1ca62"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentRecord.ts",
+      "sha256": "6107155813279ca9c673ad7a87224c4f84138e246085efb5aeb4112b936ff49b"
+    },
+    {
+      "path": "sdk/ontology/objects/DialogueSession.ts",
+      "sha256": "57b32391302d036f61ec8739ae2b12ce1a4d50d9bbd0e4bcf03578576e5a398f"
+    },
+    {
+      "path": "sdk/ontology/objects/IncomingCall.ts",
+      "sha256": "c0f7d75c4de82dc7e51310fc13d0903186f8717185bfc15056507aad54b5f333"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "d9736ba81a13e28baddc352cc6ef19c2b98d3e39f1b88400bcf0bbc408889006"
+    },
+    {
+      "path": "sdk/ontology/objects/TelephonyProvider.ts",
+      "sha256": "4cf55f79a1cbe0e4658236c0c3ed25c38fff1470cd1e3333135019f512c19cdc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
