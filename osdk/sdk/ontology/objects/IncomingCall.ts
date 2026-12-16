@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DialogueSession } from './DialogueSession.js';
 import type { TelephonyProvider } from './TelephonyProvider.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +20,53 @@ import type {
 
 export namespace IncomingCall {
   export type PropertyKeys =
-    | 'admitted'
-    | 'callerNumber'
-    | 'callId'
-    | 'channelType'
+    | 'admissionStatus'
+    | 'callChannel'
+    | 'callerPhoneNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'providerId'
+    | 'ontologyVerificationState'
     | 'receivedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly provider: $SingleLinkAccessor<TelephonyProvider>;
-    readonly sessions: DialogueSession.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly initiatedSessions: DialogueSession.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly routedCalls: TelephonyProvider.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Admitted'
+     *   display name: 'AdmissionStatus'
      */
-    readonly admitted: $PropType['boolean'] | undefined;
+    readonly admissionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CallerNumber'
+     *   display name: 'CallChannel'
      */
-    readonly callerNumber: $PropType['string'] | undefined;
+    readonly callChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CallId'
+     *   display name: 'CallerPhoneNumber'
      */
-    readonly callId: $PropType['string'];
+    readonly callerPhoneNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChannelType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +82,12 @@ export namespace IncomingCall {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -88,15 +100,21 @@ export namespace IncomingCall {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly providerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReceivedAt'
      */
     readonly receivedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +148,17 @@ export interface IncomingCall extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'IncomingCall';
-  primaryKeyApiName: 'callId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: IncomingCall.ObjectSet;
     props: IncomingCall.Props;
     linksType: IncomingCall.Links;
     strictProps: IncomingCall.StrictProps;
-    requiredProps: 'callId';
+    requiredProps: 'entityId';
     apiName: 'IncomingCall';
-    description: 'A single inbound telephonic or WebRTC call event received by the denwaban actor.';
-    displayName: '着信 (Incoming Call)';
+    description: 'A single inbound telephonic or WebRTC call event received by the denwaban receptionist actor.';
+    displayName: 'Incoming Call';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,43 +166,45 @@ export interface IncomingCall extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      provider: $ObjectMetadata.Link<TelephonyProvider, false>;
-      sessions: $ObjectMetadata.Link<DialogueSession, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      initiatedSessions: $ObjectMetadata.Link<DialogueSession, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      routedCalls: $ObjectMetadata.Link<TelephonyProvider, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'callId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Admitted'
+       *   display name: 'AdmissionStatus'
        */
-      admitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      admissionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CallerNumber'
+       *   display name: 'CallChannel'
        */
-      callerNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      callChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CallId'
+       *   display name: 'CallerPhoneNumber'
        */
-      callId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      callerPhoneNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChannelType'
+       *   display name: 'CanonicalTargetId'
        */
-      channelType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +220,12 @@ export interface IncomingCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,15 +238,21 @@ export interface IncomingCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderId'
+       *   display name: 'OntologyVerificationState'
        */
-      providerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReceivedAt'
        */
       receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +268,7 @@ export interface IncomingCall extends $ObjectTypeDefinition {
     };
     rid: 'ri.IncomingCall';
     status: 'ACTIVE';
-    titleProperty: 'callId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +278,7 @@ export const IncomingCall = {
   type: 'object',
   apiName: 'IncomingCall',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'callId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.IncomingCall',

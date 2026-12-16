@@ -17,35 +17,43 @@ import type {
 
 export namespace ConsentRecord {
   export type PropertyKeys =
-    | 'aiProcessingGranted'
-    | 'consentId'
+    | 'canonicalTargetId'
+    | 'capturedAt'
+    | 'consentType'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedAt'
-    | 'recordingGranted'
-    | 'sessionId'
+    | 'granted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<DialogueSession>;
+    readonly sourceSession: $SingleLinkAccessor<DialogueSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AiProcessingGranted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aiProcessingGranted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentId'
+     *   display name: 'CapturedAt'
      */
-    readonly consentId: $PropType['string'];
+    readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentType'
+     */
+    readonly consentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +69,12 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +87,21 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedAt'
+     *   display name: 'Granted'
      */
-    readonly grantedAt: $PropType['timestamp'] | undefined;
+    readonly granted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordingGranted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordingGranted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +135,17 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConsentRecord';
-  primaryKeyApiName: 'consentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConsentRecord.ObjectSet;
     props: ConsentRecord.Props;
     linksType: ConsentRecord.Links;
     strictProps: ConsentRecord.StrictProps;
-    requiredProps: 'consentId';
+    requiredProps: 'entityId';
     apiName: 'ConsentRecord';
-    description: 'A consent surface record governing whether voice recording, data retention, and AI processing are authorized for a given interaction.';
-    displayName: '同意記録 (Consent Record)';
+    description: 'A recorded consent grant or denial captured during the call, governing data processing and egress.';
+    displayName: 'Consent Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +153,36 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<DialogueSession, false>;
+      sourceSession: $ObjectMetadata.Link<DialogueSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'consentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AiProcessingGranted'
+       *   display name: 'CanonicalTargetId'
        */
-      aiProcessingGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentId'
+       *   display name: 'CapturedAt'
        */
-      consentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentType'
+       */
+      consentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +198,12 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +216,21 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedAt'
+       *   display name: 'Granted'
        */
-      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      granted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordingGranted'
+       *   display name: 'OntologyVerificationState'
        */
-      recordingGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.ConsentRecord';
     status: 'ACTIVE';
-    titleProperty: 'consentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const ConsentRecord = {
   type: 'object',
   apiName: 'ConsentRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'consentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConsentRecord',

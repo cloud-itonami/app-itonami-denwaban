@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startDialogueSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    callId: {
-      displayName: 'CallId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,18 @@ export namespace startDialogueSession {
       nullable: false;
       type: 'boolean';
     };
+    endedAt: {
+      displayName: 'EndedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,14 +53,26 @@ export namespace startDialogueSession {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    latencyBudgetMs: {
+      displayName: 'LatencyBudgetMs';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionState: {
+      displayName: 'SessionState';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,22 +110,30 @@ export namespace startDialogueSession {
   };
 
   /**
-   * Initialize a new dialogue session for an admitted call, binding STT and TTS providers.
+   * Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.
    */
   export interface Params {
-    readonly callId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly endedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly latencyBudgetMs?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionState: ActionParam.PrimitiveType<'string'>;
 
     readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace startDialogueSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initialize a new dialogue session for an admitted call, binding STT and TTS providers.
+     * Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startDialogueSession.Params,
@@ -132,19 +164,23 @@ export namespace startDialogueSession {
 }
 
 /**
- * Initialize a new dialogue session for an admitted call, binding STT and TTS providers.
+ * Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} callId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [endedAt]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} sessionId
+ * @param {ActionParam.PrimitiveType<"integer">} [latencyBudgetMs]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionState
  * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} sttProvider
  * @param {ActionParam.PrimitiveType<"string">} ttsProvider
@@ -154,8 +190,8 @@ export namespace startDialogueSession {
 export interface startDialogueSession extends ActionDefinition<startDialogueSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startDialogueSession';
-    description: 'Initialize a new dialogue session for an admitted call, binding STT and TTS providers.';
-    displayName: '対話開始 (Start Dialogue Session)';
+    description: 'Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.';
+    displayName: 'Start Dialogue Session';
     modifiedEntities: {
       DialogueSession: {
         created: true;

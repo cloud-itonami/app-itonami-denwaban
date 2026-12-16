@@ -20,13 +20,17 @@ import type {
 
 export namespace DialogueSession {
   export type PropertyKeys =
-    | 'callId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endedAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'sessionId'
+    | 'latencyBudgetMs'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionState'
     | 'startedAt'
     | 'sttProvider'
     | 'ttsProvider'
@@ -34,19 +38,19 @@ export namespace DialogueSession {
     | 'validationDigest';
 
   export interface Links {
-    readonly bookingRequests: BookingRequest.ObjectSet;
-    readonly call: $SingleLinkAccessor<IncomingCall>;
-    readonly consentRecords: ConsentRecord.ObjectSet;
-    readonly socialPosts: SocialPost.ObjectSet;
+    readonly capturedConsents: ConsentRecord.ObjectSet;
+    readonly generatedPosts: SocialPost.ObjectSet;
+    readonly originatingCall: $SingleLinkAccessor<IncomingCall>;
+    readonly producedBookings: BookingRequest.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CallId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly callId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +66,18 @@ export namespace DialogueSession {
     /**
      *   property status: active
      *
+     *   display name: 'EndedAt'
+     */
+    readonly endedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +90,27 @@ export namespace DialogueSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LatencyBudgetMs'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly latencyBudgetMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionState'
+     */
+    readonly sessionState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,17 +162,17 @@ export interface DialogueSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DialogueSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DialogueSession.ObjectSet;
     props: DialogueSession.Props;
     linksType: DialogueSession.Links;
     strictProps: DialogueSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'DialogueSession';
-    description: 'An active voice dialogue session bound to an incoming call, managing STT/TTS state and conversation flow.';
-    displayName: '対話セッション (Dialogue Session)';
+    description: 'An active audio dialogue session between the receptionist and the caller, managing STT/TTS pipeline state.';
+    displayName: 'Dialogue Session';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,27 +180,27 @@ export interface DialogueSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bookingRequests: $ObjectMetadata.Link<BookingRequest, true>;
-      call: $ObjectMetadata.Link<IncomingCall, false>;
-      consentRecords: $ObjectMetadata.Link<ConsentRecord, true>;
-      socialPosts: $ObjectMetadata.Link<SocialPost, true>;
+      capturedConsents: $ObjectMetadata.Link<ConsentRecord, true>;
+      generatedPosts: $ObjectMetadata.Link<SocialPost, true>;
+      originatingCall: $ObjectMetadata.Link<IncomingCall, false>;
+      producedBookings: $ObjectMetadata.Link<BookingRequest, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CallId'
+       *   display name: 'CanonicalTargetId'
        */
-      callId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +216,18 @@ export interface DialogueSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EndedAt'
+       */
+      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,15 +240,27 @@ export interface DialogueSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LatencyBudgetMs'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      latencyBudgetMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionState'
+       */
+      sessionState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +294,7 @@ export interface DialogueSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.DialogueSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +304,7 @@ export const DialogueSession = {
   type: 'object',
   apiName: 'DialogueSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DialogueSession',
