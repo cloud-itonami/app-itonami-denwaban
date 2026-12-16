@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    content: {
-      displayName: 'Content';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,6 +29,12 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,11 +47,11 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     platform: {
       displayName: 'Platform';
@@ -53,8 +59,14 @@ export namespace publishSocialPost {
       nullable: false;
       type: 'string';
     };
-    postId: {
-      displayName: 'PostId';
+    postContent: {
+      displayName: 'PostContent';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicationState: {
+      displayName: 'PublicationState';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -62,11 +74,11 @@ export namespace publishSocialPost {
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace publishSocialPost {
   };
 
   /**
-   * Publish an approved social post via kotoba-lang/social-publication.
+   * Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.
    */
   export interface Params {
-    readonly content: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly platform: ActionParam.PrimitiveType<'string'>;
 
-    readonly postId: ActionParam.PrimitiveType<'string'>;
+    readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publicationState: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace publishSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish an approved social post via kotoba-lang/social-publication.
+     * Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialPost.Params,
@@ -132,30 +148,32 @@ export namespace publishSocialPost {
 }
 
 /**
- * Publish an approved social post via kotoba-lang/social-publication.
+ * Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} content
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"string">} postId
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"string">} postContent
+ * @param {ActionParam.PrimitiveType<"string">} publicationState
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialPost extends ActionDefinition<publishSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialPost';
-    description: 'Publish an approved social post via kotoba-lang/social-publication.';
-    displayName: 'SNS投稿公開 (Publish Social Post)';
+    description: 'Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.';
+    displayName: 'Publish Social Post';
     modifiedEntities: {
       SocialPost: {
         created: true;

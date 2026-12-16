@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-denwaban under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objIncomingCall = defineObject({
   apiName: "IncomingCall",
-  displayName: "着信 (Incoming Call)",
-  pluralDisplayName: "着信 (Incoming Call)s",
-  description: "A single inbound telephonic or WebRTC call event received by the denwaban actor.",
-  primaryKeyPropertyApiName: "callId",
-  titlePropertyApiName: "callId",
+  displayName: "Incoming Call",
+  pluralDisplayName: "Incoming Calls",
+  description: "A single inbound telephonic or WebRTC call event received by the denwaban receptionist actor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    callId: str(),
-    callerNumber: str(),
-    channelType: str(),
+    entityId: str(),
+    callerPhoneNumber: str(),
+    callChannel: str(),
+    admissionStatus: str(),
     receivedAt: ts(),
-    admitted: bool(),
-    providerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,23 +152,27 @@ export const objIncomingCall = defineObject({
 
 export const objDialogueSession = defineObject({
   apiName: "DialogueSession",
-  displayName: "対話セッション (Dialogue Session)",
-  pluralDisplayName: "対話セッション (Dialogue Session)s",
-  description: "An active voice dialogue session bound to an incoming call, managing STT/TTS state and conversation flow.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  displayName: "Dialogue Session",
+  pluralDisplayName: "Dialogue Sessions",
+  description: "An active audio dialogue session between the receptionist and the caller, managing STT/TTS pipeline state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
-    callId: str(),
+    entityId: str(),
+    sessionState: str(),
     sttProvider: str(),
     ttsProvider: str(),
     startedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    endedAt: ts(),
+    latencyBudgetMs: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,46 +180,25 @@ export const objDialogueSession = defineObject({
 
 export const objBookingRequest = defineObject({
   apiName: "BookingRequest",
-  displayName: "予約依頼 (Booking Request)",
-  pluralDisplayName: "予約依頼 (Booking Request)s",
-  description: "A booking request extracted from dialogue, delegated to the yotei system for no-double-book guarantee and member signature confirmation.",
-  primaryKeyPropertyApiName: "requestId",
-  titlePropertyApiName: "requestId",
+  displayName: "Booking Request",
+  pluralDisplayName: "Booking Requests",
+  description: "A reservation request captured during dialogue and delegated to the yotei scheduling system.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    requestId: str(),
-    sessionId: str(),
+    entityId: str(),
     requestedDate: str(),
     requestedTime: str(),
-    memberSignature: bool(),
-    delegatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTelephonyProvider = defineObject({
-  apiName: "TelephonyProvider",
-  displayName: "電話プロバイダ (Telephony Provider)",
-  pluralDisplayName: "電話プロバイダ (Telephony Provider)s",
-  description: "A provider-neutral telephony adapter (Twilio, Telnyx, Vonage, or managed contact-center) implementing koe.ports/ITelephony.",
-  primaryKeyPropertyApiName: "providerId",
-  titlePropertyApiName: "providerId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    providerId: str(),
-    providerName: str(),
-    isPrimary: bool(),
-    latencyMs: int(),
-    lastHealthCheck: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    delegationStatus: str(),
+    memberSignature: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,22 +206,50 @@ export const objTelephonyProvider = defineObject({
 
 export const objConsentRecord = defineObject({
   apiName: "ConsentRecord",
-  displayName: "同意記録 (Consent Record)",
-  pluralDisplayName: "同意記録 (Consent Record)s",
-  description: "A consent surface record governing whether voice recording, data retention, and AI processing are authorized for a given interaction.",
-  primaryKeyPropertyApiName: "consentId",
-  titlePropertyApiName: "consentId",
+  displayName: "Consent Record",
+  pluralDisplayName: "Consent Records",
+  description: "A recorded consent grant or denial captured during the call, governing data processing and egress.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    consentId: str(),
-    sessionId: str(),
-    recordingGranted: bool(),
-    aiProcessingGranted: bool(),
-    grantedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    consentType: str(),
+    granted: bool(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTelephonyProvider = defineObject({
+  apiName: "TelephonyProvider",
+  displayName: "Telephony Provider",
+  pluralDisplayName: "Telephony Providers",
+  description: "A registered telephony provider adapter implementing the provider-neutral ITelephony port.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    providerName: str(),
+    isActive: bool(),
+    failoverPriority: int(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,154 +257,202 @@ export const objConsentRecord = defineObject({
 
 export const objSocialPost = defineObject({
   apiName: "SocialPost",
-  displayName: "SNS投稿 (Social Post)",
-  pluralDisplayName: "SNS投稿 (Social Post)s",
-  description: "A social media post generated or managed by the denwaban actor via kotoba-lang/social-publication.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
+  displayName: "Social Post",
+  pluralDisplayName: "Social Posts",
+  description: "A social media publication artifact generated from dialogue outcomes via the social-publication kernel.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    postId: str(),
+    entityId: str(),
     platform: str(),
-    content: str(),
+    postContent: str(),
+    publicationState: str(),
     publishedAt: ts(),
-    isApproved: bool(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCallHasSession = defineLink({
-  apiName: "callHasSession",
+export const linkCallInitiatesSession = defineLink({
+  apiName: "callInitiatesSession",
   one: {
     object: objIncomingCall,
     metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
+      apiName: "initiatedSessions",
+      displayName: "initiatedSessions",
+      pluralDisplayName: "initiatedSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDialogueSession,
     metadata: {
-      apiName: "call",
-      displayName: "call",
-      pluralDisplayName: "call",
+      apiName: "originatingCall",
+      displayName: "originatingCall",
+      pluralDisplayName: "originatingCall",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "callId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionProducedRequest = defineLink({
-  apiName: "sessionProducedRequest",
+export const linkSessionProducesBooking = defineLink({
+  apiName: "sessionProducesBooking",
   one: {
     object: objDialogueSession,
     metadata: {
-      apiName: "bookingRequests",
-      displayName: "bookingRequests",
-      pluralDisplayName: "bookingRequests",
+      apiName: "producedBookings",
+      displayName: "producedBookings",
+      pluralDisplayName: "producedBookings",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBookingRequest,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionHasConsent = defineLink({
-  apiName: "sessionHasConsent",
+export const linkSessionCapturesConsent = defineLink({
+  apiName: "sessionCapturesConsent",
   one: {
     object: objDialogueSession,
     metadata: {
-      apiName: "consentRecords",
-      displayName: "consentRecords",
-      pluralDisplayName: "consentRecords",
+      apiName: "capturedConsents",
+      displayName: "capturedConsents",
+      pluralDisplayName: "capturedConsents",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objConsentRecord,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkProviderHandlesCall = defineLink({
-  apiName: "providerHandlesCall",
+export const linkCallRoutedViaProvider = defineLink({
+  apiName: "callRoutedViaProvider",
   one: {
-    object: objTelephonyProvider,
+    object: objIncomingCall,
     metadata: {
-      apiName: "handledCalls",
-      displayName: "handledCalls",
-      pluralDisplayName: "handledCalls",
+      apiName: "routedCalls",
+      displayName: "routedCalls",
+      pluralDisplayName: "routedCalls",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIncomingCall,
+    object: objTelephonyProvider,
     metadata: {
-      apiName: "provider",
-      displayName: "provider",
-      pluralDisplayName: "provider",
+      apiName: "routingProvider",
+      displayName: "routingProvider",
+      pluralDisplayName: "routingProvider",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "providerId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionGeneratedPost = defineLink({
-  apiName: "sessionGeneratedPost",
+export const linkSessionGeneratesPost = defineLink({
+  apiName: "sessionGeneratesPost",
   one: {
     object: objDialogueSession,
     metadata: {
-      apiName: "socialPosts",
-      displayName: "socialPosts",
-      pluralDisplayName: "socialPosts",
+      apiName: "generatedPosts",
+      displayName: "generatedPosts",
+      pluralDisplayName: "generatedPosts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSocialPost,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "denwabanVoiceReceptionToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "denwabanVoiceReceptionGovernedRecords",
+      displayName: "denwabanVoiceReceptionGovernedRecords",
+      pluralDisplayName: "denwabanVoiceReceptionGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIncomingCall,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "denwabanVoiceReceptionToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "denwabanVoiceReceptionDomainItems",
+      displayName: "denwabanVoiceReceptionDomainItems",
+      pluralDisplayName: "denwabanVoiceReceptionDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIncomingCall,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAdmitIncomingCall = defineCreateObjectAction({
   objectType: objIncomingCall,
   apiName: "admit-incoming-call",
-  displayName: "着信許可 (Admit Incoming Call)",
-  description: "Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.",
+  displayName: "Admit Incoming Call",
+  description: "Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.",
   status: "active",
   parameterConfiguration: {
-    callId: reqStr(),
-    callerNumber: reqStr(),
-    channelType: reqStr(),
-    receivedAt: reqTs(),
+    entityId: reqStr(),
+    callerPhoneNumber: reqStr(),
+    callChannel: reqStr(),
+    admissionStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,12 +464,12 @@ export const actionAdmitIncomingCall = defineCreateObjectAction({
 export const actionStartDialogueSession = defineCreateObjectAction({
   objectType: objDialogueSession,
   apiName: "start-dialogue-session",
-  displayName: "対話開始 (Start Dialogue Session)",
-  description: "Initialize a new dialogue session for an admitted call, binding STT and TTS providers.",
+  displayName: "Start Dialogue Session",
+  description: "Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.",
   status: "active",
   parameterConfiguration: {
-    sessionId: reqStr(),
-    callId: reqStr(),
+    entityId: reqStr(),
+    sessionState: reqStr(),
     sttProvider: reqStr(),
     ttsProvider: reqStr(),
     egressPermitted: reqBool(),
@@ -378,14 +483,14 @@ export const actionStartDialogueSession = defineCreateObjectAction({
 export const actionDelegateBookingRequest = defineCreateObjectAction({
   objectType: objBookingRequest,
   apiName: "delegate-booking-request",
-  displayName: "予約委譲 (Delegate Booking Request)",
-  description: "Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.",
+  displayName: "Delegate Booking Request",
+  description: "Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.",
   status: "active",
   parameterConfiguration: {
-    requestId: reqStr(),
-    sessionId: reqStr(),
+    entityId: reqStr(),
     requestedDate: reqStr(),
     requestedTime: reqStr(),
+    delegationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,14 +502,14 @@ export const actionDelegateBookingRequest = defineCreateObjectAction({
 export const actionRecordConsentGrant = defineCreateObjectAction({
   objectType: objConsentRecord,
   apiName: "record-consent-grant",
-  displayName: "同意記録 (Record Consent Grant)",
-  description: "Capture and persist the caller's consent decisions for recording and AI processing.",
+  displayName: "Record Consent Grant",
+  description: "Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.",
   status: "active",
   parameterConfiguration: {
-    consentId: reqStr(),
-    sessionId: reqStr(),
-    recordingGranted: reqBool(),
-    aiProcessingGranted: reqBool(),
+    entityId: reqStr(),
+    consentType: reqStr(),
+    granted: reqBool(),
+    capturedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,14 +521,14 @@ export const actionRecordConsentGrant = defineCreateObjectAction({
 export const actionPublishSocialPost = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "publish-social-post",
-  displayName: "SNS投稿公開 (Publish Social Post)",
-  description: "Publish an approved social post via kotoba-lang/social-publication.",
+  displayName: "Publish Social Post",
+  description: "Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.",
   status: "active",
   parameterConfiguration: {
-    postId: reqStr(),
+    entityId: reqStr(),
     platform: reqStr(),
-    content: reqStr(),
-    publishedAt: reqTs(),
+    postContent: reqStr(),
+    publicationState: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

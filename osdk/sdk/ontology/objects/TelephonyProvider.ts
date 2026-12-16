@@ -17,23 +17,32 @@ import type {
 
 export namespace TelephonyProvider {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'failoverPriority'
     | 'governanceStatus'
-    | 'isPrimary'
-    | 'lastHealthCheck'
-    | 'latencyMs'
-    | 'providerId'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'providerName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly handledCalls: IncomingCall.ObjectSet;
+    readonly routingProvider: $SingleLinkAccessor<IncomingCall>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +58,21 @@ export namespace TelephonyProvider {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FailoverPriority'
+     */
+    readonly failoverPriority: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace TelephonyProvider {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimary'
+     *   display name: 'IsActive'
      */
-    readonly isPrimary: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheck'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHealthCheck: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LatencyMs'
-     */
-    readonly latencyMs: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProviderId'
-     */
-    readonly providerId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProviderName'
      */
     readonly providerName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +142,17 @@ export interface TelephonyProvider extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TelephonyProvider';
-  primaryKeyApiName: 'providerId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TelephonyProvider.ObjectSet;
     props: TelephonyProvider.Props;
     linksType: TelephonyProvider.Links;
     strictProps: TelephonyProvider.StrictProps;
-    requiredProps: 'providerId';
+    requiredProps: 'entityId';
     apiName: 'TelephonyProvider';
-    description: 'A provider-neutral telephony adapter (Twilio, Telnyx, Vonage, or managed contact-center) implementing koe.ports/ITelephony.';
-    displayName: '電話プロバイダ (Telephony Provider)';
+    description: 'A registered telephony provider adapter implementing the provider-neutral ITelephony port.';
+    displayName: 'Telephony Provider';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface TelephonyProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handledCalls: $ObjectMetadata.Link<IncomingCall, true>;
+      routingProvider: $ObjectMetadata.Link<IncomingCall, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'providerId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +193,21 @@ export interface TelephonyProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FailoverPriority'
+       */
+      failoverPriority: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface TelephonyProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimary'
+       *   display name: 'IsActive'
        */
-      isPrimary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheck'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHealthCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LatencyMs'
-       */
-      latencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProviderId'
-       */
-      providerId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProviderName'
        */
       providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface TelephonyProvider extends $ObjectTypeDefinition {
     };
     rid: 'ri.TelephonyProvider';
     status: 'ACTIVE';
-    titleProperty: 'providerId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const TelephonyProvider = {
   type: 'object',
   apiName: 'TelephonyProvider',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'providerId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TelephonyProvider',

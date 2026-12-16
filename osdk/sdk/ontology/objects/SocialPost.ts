@@ -17,30 +17,32 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
-    | 'content'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'postId'
+    | 'postContent'
+    | 'publicationState'
     | 'publishedAt'
-    | 'sessionId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<DialogueSession>;
+    readonly sourceSession: $SingleLinkAccessor<DialogueSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Content'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly content: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +58,12 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,9 +76,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +88,15 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'PostContent'
      */
-    readonly postId: $PropType['string'];
+    readonly postContent: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationState'
+     */
+    readonly publicationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +142,17 @@ export interface SocialPost extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPost';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPost.ObjectSet;
     props: SocialPost.Props;
     linksType: SocialPost.Links;
     strictProps: SocialPost.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'SocialPost';
-    description: 'A social media post generated or managed by the denwaban actor via kotoba-lang/social-publication.';
-    displayName: 'SNS投稿 (Social Post)';
+    description: 'A social media publication artifact generated from dialogue outcomes via the social-publication kernel.';
+    displayName: 'Social Post';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<DialogueSession, false>;
+      sourceSession: $ObjectMetadata.Link<DialogueSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Content'
+       *   display name: 'CanonicalTargetId'
        */
-      content: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +193,12 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,9 +211,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +223,15 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'PostContent'
        */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationState'
+       */
+      publicationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +241,9 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPost';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const SocialPost = {
   type: 'object',
   apiName: 'SocialPost',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPost',

@@ -11,28 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace admitIncomingCall {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    admitted: {
-      displayName: 'Admitted';
+    admissionStatus: {
+      displayName: 'AdmissionStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    callChannel: {
+      displayName: 'CallChannel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    callerPhoneNumber: {
+      displayName: 'CallerPhoneNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    callerNumber: {
-      displayName: 'CallerNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    callId: {
-      displayName: 'CallId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    channelType: {
-      displayName: 'ChannelType';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,6 +47,12 @@ export namespace admitIncomingCall {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,8 +65,8 @@ export namespace admitIncomingCall {
       nullable: false;
       type: 'string';
     };
-    providerId: {
-      displayName: 'ProviderId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -68,8 +74,14 @@ export namespace admitIncomingCall {
     receivedAt: {
       displayName: 'ReceivedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace admitIncomingCall {
   };
 
   /**
-   * Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.
+   * Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.
    */
   export interface Params {
-    readonly admitted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly admissionStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly callerNumber: ActionParam.PrimitiveType<'string'>;
+    readonly callChannel: ActionParam.PrimitiveType<'string'>;
 
-    readonly callId: ActionParam.PrimitiveType<'string'>;
+    readonly callerPhoneNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly channelType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly providerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly receivedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly receivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace admitIncomingCall {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.
+     * Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: admitIncomingCall.Params,
@@ -132,30 +148,32 @@ export namespace admitIncomingCall {
 }
 
 /**
- * Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.
+ * Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [admitted]
- * @param {ActionParam.PrimitiveType<"string">} callerNumber
- * @param {ActionParam.PrimitiveType<"string">} callId
- * @param {ActionParam.PrimitiveType<"string">} channelType
+ * @param {ActionParam.PrimitiveType<"string">} admissionStatus
+ * @param {ActionParam.PrimitiveType<"string">} callChannel
+ * @param {ActionParam.PrimitiveType<"string">} callerPhoneNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [providerId]
- * @param {ActionParam.PrimitiveType<"timestamp">} receivedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [receivedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface admitIncomingCall extends ActionDefinition<admitIncomingCall.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'admitIncomingCall';
-    description: 'Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.';
-    displayName: '着信許可 (Admit Incoming Call)';
+    description: 'Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.';
+    displayName: 'Admit Incoming Call';
     modifiedEntities: {
       IncomingCall: {
         created: true;

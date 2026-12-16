@@ -14,7 +14,9 @@ export {
   BookingRequest,
   ConsentRecord,
   DialogueSession,
+  RepositoryAnchor,
   IncomingCall,
+  SekaiShushuDomain,
   SocialPost,
   TelephonyProvider,
 } from './ontology/objects.js';

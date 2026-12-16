@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-denwaban
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.denwabanvoicereception.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-denwaban")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5076)
+    (:md/sha256 "c235c701ec0e54eeefbf7288d60548afee3db71cd6c4ba16ce8077fb242e569b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6490)
+    (:md/sha256 "74096b46eac43d06c71cc8d6048ee98febb97e71c2599269e7cc4602daa1b6a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/carrier-connection.md")
+    (:md/role :doc)
+    (:md/bytes 6729)
+    (:md/sha256 "277807095d24f39062aa3410641a6fca5c3c9c456e7d3a587533cefbdc318e99"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/latency.md")
+    (:md/role :doc)
+    (:md/bytes 5213)
+    (:md/sha256 "6553f7e0e19aa9f220a3013ac2e362c20e9e2b4406cafccde6066438af0b8ab6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/telephony-provider-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 4443)
+    (:md/sha256 "6c65366d7ce8fdf329f7855e8237df9aac3f0d82e1ca32e73475a792315b6ad4"))
+
+)

@@ -11,23 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace delegateBookingRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    delegatedAt: {
-      displayName: 'DelegatedAt';
+    delegationStatus: {
+      displayName: 'DelegationStatus';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -45,7 +57,19 @@ export namespace delegateBookingRequest {
       displayName: 'MemberSignature';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     requestedDate: {
       displayName: 'RequestedDate';
@@ -55,18 +79,6 @@ export namespace delegateBookingRequest {
     };
     requestedTime: {
       displayName: 'RequestedTime';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    requestId: {
-      displayName: 'RequestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace delegateBookingRequest {
   };
 
   /**
-   * Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.
+   * Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly delegatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly delegationStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly memberSignature?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly memberSignature?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedDate: ActionParam.PrimitiveType<'string'>;
 
     readonly requestedTime: ActionParam.PrimitiveType<'string'>;
-
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace delegateBookingRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.
+     * Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: delegateBookingRequest.Params,
@@ -132,30 +148,32 @@ export namespace delegateBookingRequest {
 }
 
 /**
- * Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.
+ * Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [delegatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} delegationStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [memberSignature]
+ * @param {ActionParam.PrimitiveType<"string">} [memberSignature]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requestedDate
  * @param {ActionParam.PrimitiveType<"string">} requestedTime
- * @param {ActionParam.PrimitiveType<"string">} requestId
- * @param {ActionParam.PrimitiveType<"string">} sessionId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface delegateBookingRequest extends ActionDefinition<delegateBookingRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'delegateBookingRequest';
-    description: 'Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.';
-    displayName: '予約委譲 (Delegate Booking Request)';
+    description: 'Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.';
+    displayName: 'Delegate Booking Request';
     modifiedEntities: {
       BookingRequest: {
         created: true;

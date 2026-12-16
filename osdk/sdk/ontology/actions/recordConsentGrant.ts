@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordConsentGrant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aiProcessingGranted: {
-      displayName: 'AiProcessingGranted';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    consentId: {
-      displayName: 'ConsentId';
+    consentType: {
+      displayName: 'ConsentType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,6 +41,12 @@ export namespace recordConsentGrant {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,22 +59,22 @@ export namespace recordConsentGrant {
       nullable: false;
       type: 'string';
     };
-    grantedAt: {
-      displayName: 'GrantedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    recordingGranted: {
-      displayName: 'RecordingGranted';
+    granted: {
+      displayName: 'Granted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +92,30 @@ export namespace recordConsentGrant {
   };
 
   /**
-   * Capture and persist the caller's consent decisions for recording and AI processing.
+   * Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.
    */
   export interface Params {
-    readonly aiProcessingGranted: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consentId: ActionParam.PrimitiveType<'string'>;
+    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly consentType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly granted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly recordingGranted: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace recordConsentGrant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Capture and persist the caller's consent decisions for recording and AI processing.
+     * Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordConsentGrant.Params,
@@ -124,29 +140,31 @@ export namespace recordConsentGrant {
 }
 
 /**
- * Capture and persist the caller's consent decisions for recording and AI processing.
+ * Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} aiProcessingGranted
- * @param {ActionParam.PrimitiveType<"string">} consentId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"string">} consentType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} recordingGranted
- * @param {ActionParam.PrimitiveType<"string">} sessionId
+ * @param {ActionParam.PrimitiveType<"boolean">} granted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordConsentGrant extends ActionDefinition<recordConsentGrant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordConsentGrant';
-    description: "Capture and persist the caller's consent decisions for recording and AI processing.";
-    displayName: '同意記録 (Record Consent Grant)';
+    description: 'Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.';
+    displayName: 'Record Consent Grant';
     modifiedEntities: {
       ConsentRecord: {
         created: true;

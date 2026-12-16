@@ -2,8 +2,8 @@
   "actionTypes": {
     "admit-incoming-call": {
       "apiName": "admit-incoming-call",
-      "description": "Evaluate fail-closed admission rules and mark the call as admitted or rejected based on provider health and capacity.",
-      "displayName": "着信許可 (Admit Incoming Call)",
+      "description": "Evaluate fail-closed admission rules and set the admissionStatus on an incoming call, computing the validationDigest for execution binding.",
+      "displayName": "Admit Incoming Call",
       "operations": [
         {
           "objectTypeApiName": "IncomingCall",
@@ -11,40 +11,40 @@
         }
       ],
       "parameters": {
-        "admitted": {
+        "admissionStatus": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Admitted",
+          "displayName": "AdmissionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "callChannel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CallChannel",
+          "required": true,
+          "typeClasses": []
+        },
+        "callerPhoneNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CallerPhoneNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "callId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CallId",
-          "required": true,
-          "typeClasses": []
-        },
-        "callerNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CallerNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "channelType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChannelType",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -62,6 +62,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +136,12 @@
             }
           }
         },
-        "providerId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -142,7 +151,16 @@
           },
           "description": "",
           "displayName": "ReceivedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,8 +187,8 @@
     },
     "delegate-booking-request": {
       "apiName": "delegate-booking-request",
-      "description": "Forward a booking request to the yotei system for no-double-book validation and member signature confirmation.",
-      "displayName": "予約委譲 (Delegate Booking Request)",
+      "description": "Delegate a captured booking request to the yotei scheduling system, attaching the memberSignature for no-double-book enforcement.",
+      "displayName": "Delegate Booking Request",
       "operations": [
         {
           "objectTypeApiName": "BookingRequest",
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,13 +214,13 @@
           "required": true,
           "typeClasses": []
         },
-        "delegatedAt": {
+        "delegationStatus": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DelegatedAt",
-          "required": false,
+          "displayName": "DelegationStatus",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -202,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -269,20 +305,29 @@
         },
         "memberSignature": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
           "displayName": "MemberSignature",
           "required": false,
           "typeClasses": []
         },
-        "requestId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequestId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requestedDate": {
@@ -300,15 +345,6 @@
           },
           "description": "",
           "displayName": "RequestedTime",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
           "required": true,
           "typeClasses": []
         },
@@ -336,8 +372,8 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publish an approved social post via kotoba-lang/social-publication.",
-      "displayName": "SNS投稿公開 (Publish Social Post)",
+      "description": "Transition a social post through its state machine from PENDING_REVIEW to PUBLISHED via the social-publication kernel.",
+      "displayName": "Publish Social Post",
       "operations": [
         {
           "objectTypeApiName": "SocialPost",
@@ -345,13 +381,13 @@
         }
       ],
       "parameters": {
-        "content": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Content",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,6 +405,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -434,12 +479,12 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -452,12 +497,21 @@
           "required": true,
           "typeClasses": []
         },
-        "postId": {
+        "postContent": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostId",
+          "displayName": "PostContent",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationState",
           "required": true,
           "typeClasses": []
         },
@@ -467,15 +521,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,8 +557,8 @@
     },
     "record-consent-grant": {
       "apiName": "record-consent-grant",
-      "description": "Capture and persist the caller's consent decisions for recording and AI processing.",
-      "displayName": "同意記録 (Record Consent Grant)",
+      "description": "Record a consent decision captured during dialogue, updating the egressPermitted flag accordingly.",
+      "displayName": "Record Consent Grant",
       "operations": [
         {
           "objectTypeApiName": "ConsentRecord",
@@ -512,21 +566,30 @@
         }
       ],
       "parameters": {
-        "aiProcessingGranted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AiProcessingGranted",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConsentId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "consentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentType",
           "required": true,
           "typeClasses": []
         },
@@ -545,6 +608,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,31 +682,31 @@
             }
           }
         },
-        "grantedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GrantedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordingGranted": {
+        "granted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RecordingGranted",
+          "displayName": "Granted",
           "required": true,
           "typeClasses": []
         },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,8 +733,8 @@
     },
     "start-dialogue-session": {
       "apiName": "start-dialogue-session",
-      "description": "Initialize a new dialogue session for an admitted call, binding STT and TTS providers.",
-      "displayName": "対話開始 (Start Dialogue Session)",
+      "description": "Initialize a new dialogue session for an admitted call, binding STT and TTS providers and setting the initial state to LISTENING.",
+      "displayName": "Start Dialogue Session",
       "operations": [
         {
           "objectTypeApiName": "DialogueSession",
@@ -670,13 +742,13 @@
         }
       ],
       "parameters": {
-        "callId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CallId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -694,6 +766,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -759,21 +849,39 @@
             }
           }
         },
-        "isActive": {
+        "latencyBudgetMs": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "LatencyBudgetMs",
           "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionState",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-denwaban under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BookingRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1048,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "session",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.DialogueSession.session-produced-request.BookingRequest",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DialogueSession.session-produces-booking.BookingRequest",
           "objectTypeApiName": "DialogueSession",
           "status": "ACTIVE"
         }
@@ -961,16 +1061,28 @@
         "aliases": [],
         "apiName": "BookingRequest",
         "datasources": [],
-        "description": "A booking request extracted from dialogue, delegated to the yotei system for no-double-book guarantee and member signature confirmation.",
-        "displayName": "予約依頼 (Booking Request)",
+        "description": "A reservation request captured during dialogue and delegated to the yotei scheduling system.",
+        "displayName": "Booking Request",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "requestId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BookingRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -983,12 +1095,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "delegatedAt": {
+          "delegationStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DelegatedAt",
-            "rid": "ri.BookingRequest.delegatedAt",
+            "displayName": "DelegationStatus",
+            "rid": "ri.BookingRequest.delegationStatus",
             "status": {
               "type": "active"
             },
@@ -1001,6 +1113,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.BookingRequest.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BookingRequest.entityId",
             "status": {
               "type": "active"
             },
@@ -1033,7 +1157,7 @@
           },
           "memberSignature": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
             "displayName": "MemberSignature",
             "rid": "ri.BookingRequest.memberSignature",
@@ -1043,12 +1167,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestId",
-            "rid": "ri.BookingRequest.requestId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BookingRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BookingRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1073,18 +1209,6 @@
             },
             "displayName": "RequestedTime",
             "rid": "ri.BookingRequest.requestedTime",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.BookingRequest.sessionId",
             "status": {
               "type": "active"
             },
@@ -1118,14 +1242,14 @@
         },
         "rid": "ri.BookingRequest",
         "status": "ACTIVE",
-        "titleProperty": "requestId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ConsentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1134,11 +1258,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "session",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.DialogueSession.session-has-consent.ConsentRecord",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DialogueSession.session-captures-consent.ConsentRecord",
           "objectTypeApiName": "DialogueSession",
           "status": "ACTIVE"
         }
@@ -1147,34 +1271,46 @@
         "aliases": [],
         "apiName": "ConsentRecord",
         "datasources": [],
-        "description": "A consent surface record governing whether voice recording, data retention, and AI processing are authorized for a given interaction.",
-        "displayName": "同意記録 (Consent Record)",
+        "description": "A recorded consent grant or denial captured during the call, governing data processing and egress.",
+        "displayName": "Consent Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "consentId",
+        "primaryKey": "entityId",
         "properties": {
-          "aiProcessingGranted": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AiProcessingGranted",
-            "rid": "ri.ConsentRecord.aiProcessingGranted",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsentRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentId": {
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.ConsentRecord.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsentId",
-            "rid": "ri.ConsentRecord.consentId",
+            "displayName": "ConsentType",
+            "rid": "ri.ConsentRecord.consentType",
             "status": {
               "type": "active"
             },
@@ -1205,6 +1341,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ConsentRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1229,36 +1377,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GrantedAt",
-            "rid": "ri.ConsentRecord.grantedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordingGranted": {
+          "granted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RecordingGranted",
-            "rid": "ri.ConsentRecord.recordingGranted",
+            "displayName": "Granted",
+            "rid": "ri.ConsentRecord.granted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.ConsentRecord.sessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1292,14 +1440,14 @@
         },
         "rid": "ri.ConsentRecord",
         "status": "ACTIVE",
-        "titleProperty": "consentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "DialogueSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1308,35 +1456,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "call",
+          "apiName": "originatingCall",
           "cardinality": "ONE",
-          "displayName": "call",
-          "foreignKeyPropertyApiName": "callId",
-          "linkTypeRid": "ri.IncomingCall.call-has-session.DialogueSession",
+          "displayName": "originatingCall",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IncomingCall.call-initiates-session.DialogueSession",
           "objectTypeApiName": "IncomingCall",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bookingRequests",
+          "apiName": "producedBookings",
           "cardinality": "MANY",
-          "displayName": "bookingRequests",
-          "linkTypeRid": "ri.DialogueSession.session-produced-request.BookingRequest",
+          "displayName": "producedBookings",
+          "linkTypeRid": "ri.DialogueSession.session-produces-booking.BookingRequest",
           "objectTypeApiName": "BookingRequest",
           "status": "ACTIVE"
         },
         {
-          "apiName": "consentRecords",
+          "apiName": "capturedConsents",
           "cardinality": "MANY",
-          "displayName": "consentRecords",
-          "linkTypeRid": "ri.DialogueSession.session-has-consent.ConsentRecord",
+          "displayName": "capturedConsents",
+          "linkTypeRid": "ri.DialogueSession.session-captures-consent.ConsentRecord",
           "objectTypeApiName": "ConsentRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "socialPosts",
+          "apiName": "generatedPosts",
           "cardinality": "MANY",
-          "displayName": "socialPosts",
-          "linkTypeRid": "ri.DialogueSession.session-generated-post.SocialPost",
+          "displayName": "generatedPosts",
+          "linkTypeRid": "ri.DialogueSession.session-generates-post.SocialPost",
           "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
@@ -1345,22 +1493,22 @@
         "aliases": [],
         "apiName": "DialogueSession",
         "datasources": [],
-        "description": "An active voice dialogue session bound to an incoming call, managing STT/TTS state and conversation flow.",
-        "displayName": "対話セッション (Dialogue Session)",
+        "description": "An active audio dialogue session between the receptionist and the caller, managing STT/TTS pipeline state.",
+        "displayName": "Dialogue Session",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "callId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CallId",
-            "rid": "ri.DialogueSession.callId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DialogueSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1391,6 +1539,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "endedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EndedAt",
+            "rid": "ri.DialogueSession.endedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DialogueSession.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1415,24 +1587,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "latencyBudgetMs": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsActive",
-            "rid": "ri.DialogueSession.isActive",
+            "displayName": "LatencyBudgetMs",
+            "rid": "ri.DialogueSession.latencyBudgetMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.DialogueSession.sessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DialogueSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DialogueSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionState",
+            "rid": "ri.DialogueSession.sessionState",
             "status": {
               "type": "active"
             },
@@ -1502,14 +1698,14 @@
         },
         "rid": "ri.DialogueSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "IncomingCall": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1518,20 +1714,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "initiatedSessions",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.IncomingCall.call-has-session.DialogueSession",
+          "displayName": "initiatedSessions",
+          "linkTypeRid": "ri.IncomingCall.call-initiates-session.DialogueSession",
           "objectTypeApiName": "DialogueSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "provider",
-          "cardinality": "ONE",
-          "displayName": "provider",
-          "foreignKeyPropertyApiName": "providerId",
-          "linkTypeRid": "ri.TelephonyProvider.provider-handles-call.IncomingCall",
+          "apiName": "routedCalls",
+          "cardinality": "MANY",
+          "displayName": "routedCalls",
+          "linkTypeRid": "ri.IncomingCall.call-routed-via-provider.TelephonyProvider",
           "objectTypeApiName": "TelephonyProvider",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.denwaban-voice-reception-to-repository-anchor.IncomingCall",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.denwaban-voice-reception-to-canonical-parent.IncomingCall",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1539,58 +1752,58 @@
         "aliases": [],
         "apiName": "IncomingCall",
         "datasources": [],
-        "description": "A single inbound telephonic or WebRTC call event received by the denwaban actor.",
-        "displayName": "着信 (Incoming Call)",
+        "description": "A single inbound telephonic or WebRTC call event received by the denwaban receptionist actor.",
+        "displayName": "Incoming Call",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "callId",
+        "primaryKey": "entityId",
         "properties": {
-          "admitted": {
+          "admissionStatus": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Admitted",
-            "rid": "ri.IncomingCall.admitted",
+            "displayName": "AdmissionStatus",
+            "rid": "ri.IncomingCall.admissionStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "callId": {
+          "callChannel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CallId",
-            "rid": "ri.IncomingCall.callId",
+            "displayName": "CallChannel",
+            "rid": "ri.IncomingCall.callChannel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "callerNumber": {
+          "callerPhoneNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CallerNumber",
-            "rid": "ri.IncomingCall.callerNumber",
+            "displayName": "CallerPhoneNumber",
+            "rid": "ri.IncomingCall.callerPhoneNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "channelType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChannelType",
-            "rid": "ri.IncomingCall.channelType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IncomingCall.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1621,6 +1834,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.IncomingCall.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1645,12 +1870,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderId",
-            "rid": "ri.IncomingCall.providerId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IncomingCall.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1663,6 +1888,18 @@
             },
             "displayName": "ReceivedAt",
             "rid": "ri.IncomingCall.receivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IncomingCall.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1696,14 +1933,14 @@
         },
         "rid": "ri.IncomingCall",
         "status": "ACTIVE",
-        "titleProperty": "callId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1712,11 +1949,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "session",
+          "apiName": "sourceSession",
           "cardinality": "ONE",
-          "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.DialogueSession.session-generated-post.SocialPost",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DialogueSession.session-generates-post.SocialPost",
           "objectTypeApiName": "DialogueSession",
           "status": "ACTIVE"
         }
@@ -1725,22 +1962,22 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social media post generated or managed by the denwaban actor via kotoba-lang/social-publication.",
-        "displayName": "SNS投稿 (Social Post)",
+        "description": "A social media publication artifact generated from dialogue outcomes via the social-publication kernel.",
+        "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "postId",
+        "primaryKey": "entityId",
         "properties": {
-          "content": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Content",
-            "rid": "ri.SocialPost.content",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1771,6 +2008,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SocialPost.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1795,12 +2044,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SocialPost.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1819,12 +2068,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postId": {
+          "postContent": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostId",
-            "rid": "ri.SocialPost.postId",
+            "displayName": "PostContent",
+            "rid": "ri.SocialPost.postContent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationState",
+            "rid": "ri.SocialPost.publicationState",
             "status": {
               "type": "active"
             },
@@ -1843,12 +2104,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.SocialPost.sessionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1882,14 +2143,14 @@
         },
         "rid": "ri.SocialPost",
         "status": "ACTIVE",
-        "titleProperty": "postId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TelephonyProvider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1898,10 +2159,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "handledCalls",
-          "cardinality": "MANY",
-          "displayName": "handledCalls",
-          "linkTypeRid": "ri.TelephonyProvider.provider-handles-call.IncomingCall",
+          "apiName": "routingProvider",
+          "cardinality": "ONE",
+          "displayName": "routingProvider",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IncomingCall.call-routed-via-provider.TelephonyProvider",
           "objectTypeApiName": "IncomingCall",
           "status": "ACTIVE"
         }
@@ -1910,16 +2172,28 @@
         "aliases": [],
         "apiName": "TelephonyProvider",
         "datasources": [],
-        "description": "A provider-neutral telephony adapter (Twilio, Telnyx, Vonage, or managed contact-center) implementing koe.ports/ITelephony.",
-        "displayName": "電話プロバイダ (Telephony Provider)",
+        "description": "A registered telephony provider adapter implementing the provider-neutral ITelephony port.",
+        "displayName": "Telephony Provider",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "providerId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TelephonyProvider.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1944,12 +2218,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TelephonyProvider.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.TelephonyProvider.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "failoverPriority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FailoverPriority",
+            "rid": "ri.TelephonyProvider.failoverPriority",
             "status": {
               "type": "active"
             },
@@ -1968,48 +2266,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrimary": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrimary",
-            "rid": "ri.TelephonyProvider.isPrimary",
+            "displayName": "IsActive",
+            "rid": "ri.TelephonyProvider.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHealthCheck": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheck",
-            "rid": "ri.TelephonyProvider.lastHealthCheck",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "latencyMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LatencyMs",
-            "rid": "ri.TelephonyProvider.latencyMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "providerId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderId",
-            "rid": "ri.TelephonyProvider.providerId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TelephonyProvider.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2296,30 @@
             },
             "displayName": "ProviderName",
             "rid": "ri.TelephonyProvider.providerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.TelephonyProvider.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TelephonyProvider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2055,57 +2353,179 @@
         },
         "rid": "ri.TelephonyProvider",
         "status": "ACTIVE",
-        "titleProperty": "providerId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "denwabanVoiceReceptionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "denwabanVoiceReceptionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.denwaban-voice-reception-to-repository-anchor.IncomingCall",
+          "objectTypeApiName": "IncomingCall",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "denwabanVoiceReceptionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "denwabanVoiceReceptionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.denwaban-voice-reception-to-canonical-parent.IncomingCall",
+          "objectTypeApiName": "IncomingCall",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDenwaban",
-    "description": "Ontology for the denwaban (電話番) voice receptionist actor that handles inbound calls, drives voice dialogue via STT/TTS, and delegates booking to the yotei system.",
+    "description": "Ontology for a voice receptionist actor that handles incoming calls, conducts audio dialogue, and delegates booking requests to an external scheduling system.",
     "displayName": "Denwaban Voice Reception Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-denwaban-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
